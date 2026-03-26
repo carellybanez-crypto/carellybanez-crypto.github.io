@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>carellybanez-crypto Music Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('Soft Pink Aesthetic ✨.jpg') center/cover no-repeat fixed;
+            /* If you want a fallback gradient, uncomment the next line */
+            /* background: linear-gradient(135deg, #E6D5F0 0%, #FFB6D9 50%, #DDA0DD 100%); */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #FFF0FA;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(221, 160, 221, 0.3);
+            max-width: 1000px;
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            overflow: hidden;
+        }
+
+        /* Left Section - Profile + About */
+        .left-section {
+            flex: 1;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            border-right: 3px solid #DDA0DD;
+            background: linear-gradient(135deg, #F3E5F5 0%, #FCE4EC 100%);
+        }
+
+        .profile-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin-bottom: 25px;
+            border: 6px solid #E6D5F0;
+            box-shadow: 0 12px 35px rgba(221, 160, 221, 0.4);
+            object-fit: cover;
+            background: white;
+        }
+
+        .profile-name {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #D946EF 0%, #EC4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .profile-username {
+            font-size: 16px;
+            color: #D946EF;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .profile-bio {
+            font-size: 14px;
+            color: #7E57C2;
+            line-height: 1.7;
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: rgba(221, 160, 221, 0.1);
+            border-radius: 10px;
+        }
+
+        /* Right Section - Music & Album */
+        .right-section {
+            flex: 2;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+            overflow-y: auto;
+            max-height: 600px;
+        }
+
+        .right-section::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .right-section::-webkit-scrollbar-track {
+            background: #FCE4EC;
+            border-radius: 10px;
+        }
+
+        .right-section::-webkit-scrollbar-thumb {
+            background: #DDA0DD;
+            border-radius: 10px;
+        }
+
+        .content-section {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #D946EF 0%, #EC4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            border-bottom: 3px solid #DDA0DD;
+            padding-bottom: 8px;
+        }
+
+        .paragraph-text {
+            font-size: 15px;
+            line-height: 1.9;
+            color: #6B4C9A;
+            padding: 15px;
+            background: rgba(230, 213, 240, 0.5);
+            border-left: 4px solid #DDA0DD;
+            border-radius: 8px;
+        }
+
+        /* Album Cover - NOW SQUARE */
+        .album-cover {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 1 / 1;
+            background: linear-gradient(135deg, #F3E5F5 0%, #FCE4EC 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(221, 160, 221, 0.3);
+            border: 2px solid #DDA0DD;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .album-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 13px;
+        }
+
+        /* Music Player */
+        .music-player {
+            background: linear-gradient(135deg, #F3E5F5 0%, #FCE4EC 100%);
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid #DDA0DD;
+            box-shadow: 0 8px 25px rgba(221, 160, 221, 0.2);
+        }
+
+        .music-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .music-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #D946EF 0%, #EC4899 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            box-shadow: 0 8px 20px rgba(217, 70, 239, 0.3);
+        }
+
+        .music-title {
+            font-weight: 800;
+            background: linear-gradient(135deg, #D946EF 0%, #EC4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+            font-size: 20px;
+        }
+
+        .music-artist {
+            font-size: 14px;
+            color: #7E57C2;
+            margin-bottom: 18px;
+            font-weight: 500;
+        }
+
+        audio {
+            width: 100%;
+            max-width: 350px;
+            height: 45px;
+            border-radius: 12px;
+            outline: none;
+            background: white;
+            accent-color: #D946EF;
+        }
+
+        audio::-webkit-media-controls-panel {
+            background-color: white;
+            border-radius: 12px;
+        }
+
+        audio::-webkit-media-controls-play-button {
+            color: #D946EF;
+        }
+
+        audio::-webkit-media-controls-volume-slider {
+            accent-color: #D946EF;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .left-section {
+                border-right: none;
+                border-bottom: 3px solid #DDA0DD;
+                padding: 30px 20px;
+            }
+
+            .right-section {
+                max-height: none;
+                padding: 30px 20px;
+            }
+
+            .profile-avatar {
+                width: 140px;
+                height: 140px;
+            }
+
+            .profile-name {
+                font-size: 26px;
+            }
+
+            .album-cover {
+                max-width: 300px;
+            }
+
+            .music-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 15px;
+                max-width: 100%;
+            }
+
+            .left-section {
+                padding: 25px 15px;
+            }
+
+            .right-section {
+                padding: 25px 15px;
+                gap: 25px;
+            }
+
+            .profile-avatar {
+                width: 120px;
+                height: 120px;
+            }
+
+            .profile-name {
+                font-size: 22px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+
+            .album-cover {
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left Section: Profile -->
+        <div class="left-section">
+            <img src="photo_6206285025158827598_y.jpg" alt="Profile Picture" class="profile-avatar" onerror="this.src='https://via.placeholder.com/180?text=Profile'">
+            <h1 class="profile-name">Carell Y. Torremocha</h1>
+            <p class="profile-username">cytorremocha01202400978@usep.edu.ph</p>
+            <p class="profile-bio">
+                "Hi, I'm Carell! I'm on a journey of self-discovery, growth, and creativity. I love exploring music, expressing my story, and sharing the moments that inspire me. Dive into my world of songs and find inspiration along the way."
+            </p>
+        </div>
+
+        <!-- Right Section: Album + Music -->
+        <div class="right-section">
+            <!-- Album Cover -->
+            <div class="content-section">
+                <h2 class="section-title">🎨 Album Cover</h2>
+                <div class="album-cover">
+                   <img src="photo_6206285025158827599_y.jpg" alt="Album Cover" onerror="this.src='https://via.placeholder.com/400x400?text=Album+Cover'">
+                </div>
+            </div>
+
+            <!-- About My Life Song -->
+            <div class="content-section">
+                <h2 class="section-title">💭 If My Life Were a Song</h2>
+                <p class="paragraph-text">
+                    If my life were a song saying something important to society, it would be titled <strong>"Find My Way"</strong>. 
+                    If my life were a song saying something important to society, it would be titled "Find My Way."
+
+This song represents the journey of self-discovery, perseverance, and growth. The lyrics reflect moments of feeling lost and uncertain, like waking up "feeling kinda lost again" or struggling to keep up with life's pace. Yet, through gentle encouragement from within—"Take your time, just do your best"—the song teaches patience, self-love, and resilience. The chorus, with its uplifting and comforting tone, embodies the courage to break free from self-doubt and societal pressures: "I'll find my way, step by step… No more chains, I'm breaking free."
+
+Every verse highlights small victories and lessons learned along the journey, showing that even little wins have value and that growth takes time—just like stars taking time to glow. The bridge emphasizes transformation, acknowledging past struggles while celebrating inner strength: "I was lost but now I see, there's a light inside of me."
+
+The overall message encourages listeners to embrace their own pace, treasure the present, and trust in their journey. "Find My Way" is not just a personal anthem; it's a reminder to society that perseverance, self-belief, and appreciation for the little moments can help anyone navigate life's uncertainties.
+                </p>
+            </div>
+
+            <!-- Music Player -->
+            <div class="content-section">
+                <h2 class="section-title">🎵 My Music</h2>
+                <div class="music-player">
+                    <div class="music-item">
+                        <div class="music-icon">♫</div>
+                        <div class="music-title">Find My Way</div>
+                        <div class="music-artist">Lyrics by Carell <br> Composed by Carell <br> Singer: AI</div>
+                       <audio src="Find_my_way_Carell.mp3.mp3" controls autoplay loop></audio>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
